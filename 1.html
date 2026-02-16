@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для любимой ❤️ сюрприз (вертикальные по 2, горизонтальные по 1)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffe6f0;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ----- анимированные фоновые смайлики ----- */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart-bg span {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.8rem;
+            animation: floatUp 15s linear infinite;
+            opacity: 0.7;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(20deg);
+                opacity: 0.2;
+            }
+        }
+
+        .heart-bg span:nth-child(1) { left: 5%; animation-duration: 14s; animation-delay: 0s; font-size: 2.2rem; }
+        .heart-bg span:nth-child(2) { left: 15%; animation-duration: 18s; animation-delay: 2s; font-size: 2.5rem; }
+        .heart-bg span:nth-child(3) { left: 25%; animation-duration: 12s; animation-delay: 1s; font-size: 1.8rem; }
+        .heart-bg span:nth-child(4) { left: 35%; animation-duration: 20s; animation-delay: 0.5s; font-size: 3rem; }
+        .heart-bg span:nth-child(5) { left: 45%; animation-duration: 16s; animation-delay: 3s; font-size: 2rem; }
+        .heart-bg span:nth-child(6) { left: 55%; animation-duration: 22s; animation-delay: 1.8s; font-size: 2.7rem; }
+        .heart-bg span:nth-child(7) { left: 65%; animation-duration: 13s; animation-delay: 0.2s; font-size: 2.3rem; }
+        .heart-bg span:nth-child(8) { left: 75%; animation-duration: 19s; animation-delay: 2.5s; font-size: 1.9rem; }
+        .heart-bg span:nth-child(9) { left: 85%; animation-duration: 17s; animation-delay: 1.2s; font-size: 2.8rem; }
+        .heart-bg span:nth-child(10) { left: 95%; animation-duration: 15s; animation-delay: 0.8s; font-size: 2.1rem; }
+        .heart-bg span:nth-child(11) { left: 10%; animation-duration: 21s; animation-delay: 4s; font-size: 2.6rem; }
+        .heart-bg span:nth-child(12) { left: 40%; animation-duration: 14s; animation-delay: 2.2s; font-size: 2.4rem; }
+        .heart-bg span:nth-child(13) { left: 70%; animation-duration: 18s; animation-delay: 3.3s; font-size: 2rem; }
+        .heart-bg span:nth-child(14) { left: 88%; animation-duration: 16s; animation-delay: 0.1s; font-size: 3.2rem; }
+        .heart-bg span:nth-child(15) { left: 30%; animation-duration: 23s; animation-delay: 1.4s; font-size: 2.9rem; }
+
+        /* основной контейнер-окно */
+        .window {
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            width: 100%;
+            padding: 30px 25px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .pink-text {
+            color: #e83e8c;
+            font-weight: 600;
+	    font-size: 30px;
+        }
+
+        .gray-text {
+            color: #6c757d;
+        }
+
+        .btn-pink {
+            background: #ff88b0;
+            border: none;
+            border-radius: 60px;
+            padding: 14px 32px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #b2557a, 0 6px 12px rgba(0,0,0,0.1);
+            transition: all 0.08s linear;
+            border: 2px solid #ffb3c6;
+        }
+
+        .btn-pink:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #b2557a, 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .arrow {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* экран 1 */
+        .greeting-box {
+            text-align: center;
+        }
+        .greeting-box h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .greeting-box p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        /* экран 2: причины */
+        .reasons-header {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 25px;
+        }
+        .reasons-header h2 {
+            font-size: 2rem;
+        }
+        .reasons-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 10px 0 20px;
+        }
+        .reason-item {
+            background: #fdf2f7;
+            border-radius: 20px;
+            padding: 0 15px;
+            border: 2px solid #ffe2ef;
+            transition: all 0.2s ease;
+            overflow: hidden;
+        }
+        .reason-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            font-size: 1.25rem;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+        .reason-title .heart-icon {
+            font-size: 1.6rem;
+            color: #b0b0b0;
+            transition: color 0.2s;
+            width: 32px;
+            text-align: center;
+        }
+        .reason-title .heart-icon.colored {
+            color: #ff4d8c;
+        }
+        .reason-description {
+            max-height: 0;
+            opacity: 0;
+            padding: 0 0 0 44px;
+            font-size: 1rem;
+            color: #3a3a3a;
+            transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+            border-top: 0px solid transparent;
+        }
+        .reason-item.expanded .reason-description {
+            max-height: 200px;
+            opacity: 1;
+            padding: 0 0 16px 44px;
+        }
+        .btn-next {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        /* экран 3: мемо */
+        .memo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0 20px;
+        }
+        .card {
+            aspect-ratio: 1 / 1;
+            background: #ffb6c1;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #b2808a, 0 6px 12px rgba(0,0,0,0.1);
+            transition: 0.1s linear;
+            border: 2px solid white;
+            color: #333;
+        }
+        .card.matched {
+            background: #e0f2e0;
+            box-shadow: 0 5px 0 #9bbf8b;
+            cursor: default;
+            pointer-events: none;
+        }
+        .card:active:not(.matched):not(.flipped) {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #b2808a, 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .card.flipped {
+            background: #ffe0f0;
+            box-shadow: 0 5px 0 #b2808a;
+        }
+
+        /* экран 4: воспоминания — двухколоночная сетка */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px 20px;
+            margin-top: 30px;
+            align-items: start;
+        }
+
+        /* базовые стили карточки */
+        .memory-card {
+            background: white;
+            border-radius: 24px 16px 24px 16px;
+            padding: 16px 12px 12px;
+            box-shadow: 0 12px 22px rgba(0,0,0,0.1);
+            border: 2px solid #ffdbea;
+            transition: transform 0.1s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* ВЕРТИКАЛЬНЫЕ карточки занимают 2 ряда */
+        .memory-card.vertical {
+            grid-row: span 2;
+        }
+
+        /* ГОРИЗОНТАЛЬНЫЕ карточки занимают 1 ряд */
+        .memory-card.horizontal {
+            grid-row: span 1;
+        }
+
+        /* изображение внутри карточки */
+        .memory-img {
+            width: 100%;
+            border-radius: 20px;
+            background: #f9cedb;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* вертикальное изображение (высокое) */
+        .memory-card.vertical .memory-img {
+            aspect-ratio: 3 / 4;  /* чуть выше, чем квадрат */
+        }
+
+        /* горизонтальное изображение (широкое) */
+        .memory-card.horizontal .memory-img {
+            aspect-ratio: 16 / 9;
+        }
+
+        .memory-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+            color: #ad6d85;
+            padding: 0 4px;
+        }
+        .memory-date {
+            font-weight: 500;
+            background: #fff2f7;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+        .memory-emoji {
+            font-size: 1.6rem;
+        }
+
+        .congrats {
+            text-align: center;
+            font-size: 1.5rem;
+            margin: 20px 0 0;
+        }
+        .mb-2 { margin-bottom: 10px; }
+        .mt-4 { margin-top: 25px; }
+        .text-center { text-align: center; }
+    </style>
+</head>
+<body>
+    <!-- фоновые смайлики (набор) -->
+    <div class="heart-bg">
+        <span>💗</span> <span>🥰</span> <span>💖</span> <span>♥️</span> <span>❣️</span> <span>💕</span> <span>💘</span> <span>💝</span> <span>💋</span> <span>🎀</span> <span>🧸</span> <span>🌹</span> <span>💌</span> <span>🥰</span> <span>💗</span>
+    </div>
+
+    <!-- главное окно -->
+    <div class="window" id="mainWindow">
+        <!-- ЭКРАН 1: Привет -->
+        <div id="screen1">
+            <div class="greeting-box">
+                <h1 class="pink-text">Привет, писька 💕</h1>
+                <p class="gray-text" style="font-size: 1.4rem;">Ты моя сиська ( . Y . )</p>
+                <p class="gray-text" style="margin: 5px 0 25px;">Пройди мини-игру, чтобы открыть свои сюрпризы 👾</p>
+                <button class="btn-pink" id="startReasonsBtn">Начать игру <span class="arrow">➡️</span></button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2: Причины -->
+        <div id="screen2" class="hidden">
+            <div class="reasons-header">
+                <h2 class="pink-text">Почему я тебя люблю</h2>
+                <span class="gray-text">Нажми на каждое сердечко, чтобы раскрыть причину</span>
+            </div>
+            <div class="reasons-list" id="reasonsList"></div>
+            <div class="btn-next hidden" id="nextButtonContainer">
+                <button class="btn-pink" id="nextToMemoBtn">Далее <span class="arrow">➡️</span></button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 3: Мемо -->
+        <div id="screen3" class="hidden">
+            <h2 class="pink-text">Давай сыграем перед сюрпризом</h2>
+            <p class="gray-text mb-2">Найди все пары</p>
+            <div class="memo-grid" id="memoGrid"></div>
+            <div id="memoCongrats" class="congrats pink-text hidden">Молодец! 🎉 Все пары найдены!</div>
+        </div>
+
+        <!-- ЭКРАН 4: Воспоминания (14 фото: 5 горизонтальных, 9 вертикальных) -->
+        <div id="screen4" class="hidden">
+            <h2 class="pink-text">Наши воспоминания</h2>
+            <p class="gray-text">Моменты, которые я храню в сердце 💕</p>
+            <div class="memory-grid" id="memoryGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // -------------------- Данные причин --------------------
+            const reasons = [
+                { title: "Твоя преданность", desc: "Ты никогда не сдаешься и всегда рядом, даже когда я бякаюсь или щекочу тебя. Спасибо, что терпишь меня 😘" },
+                { title: "Твоя Нежность", desc: "Твои объятия лечат быстрее любого лекарства, особенно когда ты ЧЕШЕШЬ МНЕ СПИНКУ! А твои поцелуи — это чистый наркотик 💉" },
+                { title: "Твой Юмор", desc: "ААХАХАХАХАХАХАХ ХАХАХАХАХАХАХАХ ХАХАХАХАХАХАААХ 😂😂😂😂😂😂😂" },
+                { title: "Твоя Красота", desc: "Ты прекрасна всегда. Особенно когда улыбаешься мне просто так" },
+                { title: "Твоё Сердце", desc: "Я даже иногда пытаюсь его потрогать посредством жамканья сисек " },
+                { title: "Наше Будущее", desc: "Жду-недождусь увидеть тебя в роли мамы для нашей Софы" }
+            ];
+
+            // -------------------- Мемо иконки --------------------
+            const memoIcons = ["❤️","💋","🎀","🧸","🌹","💌"]; // 6 пар
+
+            // -------------------- Экраны --------------------
+            const scr1 = document.getElementById('screen1');
+            const scr2 = document.getElementById('screen2');
+            const scr3 = document.getElementById('screen3');
+            const scr4 = document.getElementById('screen4');
+
+            // -------------------- Переход к причинам --------------------
+            document.getElementById('startReasonsBtn').addEventListener('click', () => {
+                scr1.classList.add('hidden');
+                scr2.classList.remove('hidden');
+                renderReasons();
+            });
+
+            function renderReasons() {
+                const container = document.getElementById('reasonsList');
+                container.innerHTML = '';
+                reasons.forEach((r, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'reason-item';
+                    item.dataset.index = index;
+                    item.innerHTML = `
+                        <div class="reason-title">
+                            <span class="heart-icon">❤️</span>
+                            <span>${r.title}</span>
+                        </div>
+                        <div class="reason-description">${r.desc}</div>
+                    `;
+                    item.addEventListener('click', (e) => {
+                        if (e.target.closest('.reason-description')) return;
+                        item.classList.toggle('expanded');
+                        const heart = item.querySelector('.heart-icon');
+                        heart.classList.toggle('colored', item.classList.contains('expanded'));
+                        checkAllReasonsOpened();
+                    });
+                    container.appendChild(item);
+                });
+                document.getElementById('nextButtonContainer').classList.add('hidden');
+            }
+
+            function checkAllReasonsOpened() {
+                const items = document.querySelectorAll('.reason-item');
+                const allExpanded = [...items].every(item => item.classList.contains('expanded'));
+                if (allExpanded) {
+                    document.getElementById('nextButtonContainer').classList.remove('hidden');
+                }
+            }
+
+            // Переход к мемо
+            document.getElementById('nextToMemoBtn').addEventListener('click', () => {
+                scr2.classList.add('hidden');
+                scr3.classList.remove('hidden');
+                initMemo();
+            });
+
+            // -------------------- Логика Мемо --------------------
+            let memoData = [];
+            let flippedIndexes = [];
+            let lockBoard = false;
+            let matchedPairs = 0;
+
+            function initMemo() {
+                const grid = document.getElementById('memoGrid');
+                grid.innerHTML = '';
+                let deck = [];
+                memoIcons.forEach((icon, idx) => {
+                    deck.push({ icon, matched: false, id: idx*2 });
+                    deck.push({ icon, matched: false, id: idx*2+1 });
+                });
+                // перемешивание
+                for (let i = deck.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [deck[i], deck[j]] = [deck[j], deck[i]];
+                }
+                memoData = deck;
+                matchedPairs = 0;
+                flippedIndexes = [];
+                lockBoard = false;
+                document.getElementById('memoCongrats').classList.add('hidden');
+
+                deck.forEach((card, idx) => {
+                    const cardDiv = document.createElement('div');
+                    cardDiv.className = 'card';
+                    cardDiv.dataset.index = idx;
+                    cardDiv.dataset.icon = card.icon;
+                    cardDiv.textContent = '?';
+                    cardDiv.addEventListener('click', () => handleCardClick(idx));
+                    grid.appendChild(cardDiv);
+                });
+            }
+
+            function handleCardClick(idx) {
+                if (lockBoard) return;
+                const cardDivs = document.querySelectorAll('.card');
+                const card = cardDivs[idx];
+                if (card.classList.contains('matched') || card.classList.contains('flipped')) return;
+                if (memoData[idx].matched) return;
+
+                card.classList.add('flipped');
+                card.textContent = memoData[idx].icon;
+                flippedIndexes.push(idx);
+
+                if (flippedIndexes.length === 2) {
+                    lockBoard = true;
+                    const idx1 = flippedIndexes[0];
+                    const idx2 = flippedIndexes[1];
+                    const card1 = cardDivs[idx1];
+                    const card2 = cardDivs[idx2];
+                    const icon1 = memoData[idx1].icon;
+                    const icon2 = memoData[idx2].icon;
+
+                    if (icon1 === icon2) {
+                        card1.classList.add('matched');
+                        card2.classList.add('matched');
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        memoData[idx1].matched = true;
+                        memoData[idx2].matched = true;
+                        matchedPairs++;
+
+                        if (matchedPairs === memoIcons.length) {
+                            document.getElementById('memoCongrats').classList.remove('hidden');
+                            setTimeout(() => {
+                                scr3.classList.add('hidden');
+                                scr4.classList.remove('hidden');
+                                renderMemories();
+                            }, 800);
+                        }
+                        flippedIndexes = [];
+                        lockBoard = false;
+                    } else {
+                        setTimeout(() => {
+                            card1.classList.remove('flipped');
+                            card2.classList.remove('flipped');
+                            card1.textContent = '?';
+                            card2.textContent = '?';
+                            flippedIndexes = [];
+                            lockBoard = false;
+                        }, 600);
+                    }
+                }
+            }
+
+            // -------------------- ВОСПОМИНАНИЯ: 14 карточек (5 горизонтальных, 9 вертикальных) --------------------
+            function renderMemories() {
+                const container = document.getElementById('memoryGrid');
+                container.innerHTML = '';
+
+                // 14 изображений: горизонтальные (16:9) и вертикальные (3:4)
+                // Индексы горизонтальных: 0, 2, 5, 8, 11 (5 штук)
+                const images = [
+                    "https://s460klg.storage.yandex.net/rdisk/d8efb6580ea1639f59ff2aebfb8f5d3c3fff05055c69f838332a47b869967e36/6993a62e/wJCtQqP5vMaL5bwgko7wu8dw3Ugu96KOT8oQMeT2SBPMGbbJM79khawnk38EX0ie2_3VPNwfF5njZcbIm8AoYQ==?uid=728616582&filename=6.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=536857&hid=7de9ea2457f67f7e514b405365c9d929&media_type=image&tknv=v3&etag=3340fd73531d4308108dde9c59cb8d19&ts=64af932736780&s=e6dea2c21e55fc8ec49093a91d423cc8c05a42ed011356dcbf5f32035f22dbd0&pb=U2FsdGVkX19Pr1AoY7oY4RDM736dsELZbNLSl5VXTbQWCClbpCppz3XoZkltx_y6QHpw9GqGA7PV7C5Q7IDcAcxuq1DMuQHn4kLKge6qx5g",    // 0 гориз
+                    "https://s278vla.storage.yandex.net/rdisk/007dc3dc7bc71e2426296f5145d7e1a574fb6553afe45e317627633239ef978a/6993a518/wJCtQqP5vMaL5bwgko7wuwgQ6Ox9NhKPshvUXmsV7K6epu75FvF4bDP8M7LajRTLhcZokYjIk0sVbSBCM1k6ew==?uid=728616582&filename=1.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=79819&hid=23b31ca53202484a97a2ca3375e8544d&media_type=image&tknv=v3&etag=99d06633754f9902717e2e5a2b99c4dc&ts=64af921e17600&s=a6dd19842e9a23d6a585d0f56dee883998f1e4c30f866cc6f26db2c4cd119600&pb=U2FsdGVkX18z0mw82XvbV6tImdUUO5ajkqDJtFu1jWgc8qHc26_jYkxi-_3MPq7dXLBymbX2kXWSP3wvpqXBS93V8lTYipjpluYpC6y72Gs",    // 1 верт
+                    'https://s184klg.storage.yandex.net/rdisk/4df9af422cadc8990a8d1eed3c0656615c453b76f7dbbcbe634aa13030f0db59/6993a56c/wJCtQqP5vMaL5bwgko7wu3rSG0XcihlNErt3ZlUIeoEUBi99L0u8U8VOuIoEh_rP-XUOZ31SxE-7SnO25ELINQ==?uid=728616582&filename=10.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=42408&hid=c4972307299ccc5ed907c4e34296e0b0&media_type=image&tknv=v3&etag=e0e74d1b6836ff573fde447f3b5a3149&ts=64af926e33300&s=001ef0374d879c5a685893f514813d56d963b053ef71de9481e622df980d847f&pb=U2FsdGVkX1_FYXHEmn9QueaVgNqM8LLm3ZqKckn_6d_8vRaMlMLxNeSIr4sv6F7bEv8P5xwP-01N2Et3nQ2Ny6-fbklNMGBjkzYaycl5QSo',   // 2 гориз
+                    "https://s568vla.storage.yandex.net/rdisk/d0b41b9cd5cead4b7bcce3df1345728a6331ff38f7a8984e243215732da25341/6993a5ef/wJCtQqP5vMaL5bwgko7wu46Sn1ItdES3YzcFarpzFXx4AlYVNBOhUjrH8MbXYCmxV9f0CYueusbwpBWrcze77w==?uid=728616582&filename=2.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=192549&hid=40edd0cb201980c0c9cb6b17c7d369cb&media_type=image&tknv=v3&etag=7a26e4189341e2733ca749723dacd629&ts=64af92eb219c0&s=776544f41404b7908f63f9435ecace94ffac89c5e2fbf232b478eddfcc97529c&pb=U2FsdGVkX1_Y3q1VAK3MFH4IPbaYGZhgFI9M2RUS2WbPHxm9Y6DefBGQEmxeF6o-whEcruVP7M01uRi_SvFZtyvFiyPlrwNCUybkzLi8VUk",    // 3 верт
+                    'https://s346klg.storage.yandex.net/rdisk/fc68c51817b4ca3df421f8a9c9472381abafbeff0eb30de895f23b8cd80b8487/6993a5fd/wJCtQqP5vMaL5bwgko7wu-I3dYea0c3fRkS1WuVSGi5IRuY5ah5KoD_38IhBqGI0JUAoggMRSphemdBf3d-U2A==?uid=728616582&filename=3.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=329478&hid=e21bff90c44a73f3d505339702e072da&media_type=image&tknv=v3&etag=5aa8667e183d07fa021609b44c4e5d86&ts=64af92f87b940&s=b596744514aeee22a978b8f43e74a2d422fef0247bc021a8b2b65d1529c96e09&pb=U2FsdGVkX1_Br7Z_texwkYBxWgB8PL07ys47nQ88FBATzhcdqDjeRN9QHl4A9qnbTYI0-ti35_RkgAlGyabez7CJ-LU_GgnrDYzUVv-MpT0',         // 4 верт
+                    'https://s174klg.storage.yandex.net/rdisk/470a2295eae0a52c5f47367146fb82397e043660b17a0f9f7f32dd8062f3e2d9/6993a589/wJCtQqP5vMaL5bwgko7wuzbInpeQdLop-lvoTLX8nTev1P7eFhM2HEnjJ5DIP8z0HnjE4_Wj4Hjuraxi79FF9Q==?uid=728616582&filename=11.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=118761&hid=b1a5fd77a7e04587930dceeb1f0a60ca&media_type=image&tknv=v3&etag=69546dc85dc457bc27007f8b2b6494d3&ts=64af9289db440&s=28b517ede77d482bca51fa05c0debdd19786ca36c120434faf4d5afab585b26c&pb=U2FsdGVkX19SroZjJX9-u9z7sT1e0ubkGqMteIs1WmRfm-qvVaJnH9bp-0JScHIJNhYGZTKeKMM-aPAb93CGTtFh8fjZ3u8oya878hPykpc',         // 5 гориз
+                    'https://s707vla.storage.yandex.net/rdisk/aeb6365b6192611b1eb58e3b0eab7fa0f75404f51237dac66eb9df0be65cb609/6993a60c/wJCtQqP5vMaL5bwgko7wuzz2-TLxwtpnEaEzNPbQWD0bViGlyU4LhCGxCr0yN17nygVmbMIDcK_ak7ONp44-zg==?uid=728616582&filename=4.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=171244&hid=658cf03f6bf1d9915f5c37fc829a899d&media_type=image&tknv=v3&etag=e28d4d4b66b582e6770abf73f86146e2&ts=64af9306c9b00&s=4aeb7e71056d1ff1eaf5c727083c592055f2cfb1ae42d60bb2f3e2f0ffd8635e&pb=U2FsdGVkX18uZUQU7gtrRoE0aMA64UfzlCSWtrp2TsqPS4NMP1bXotmidbtMSHIUmldY8vFrz9HmJ3ciLAzK0K8hxGNBi4D8YsJFi1ul1bE',         // 6 верт
+                    'https://s321klg.storage.yandex.net/rdisk/671610972518599dac41451df1c06f2b1f580863d994b408794e076adf2cbb62/6993a622/wJCtQqP5vMaL5bwgko7wu_9a6fQsKvby5WTIh01bZbVTxywzkyzE7jCxqRY10NnJBHnGvgWBYh0axdg8bWsw7Q==?uid=728616582&filename=5.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=204728&hid=8909abb4c9452ed063b4a8c225f07fac&media_type=image&tknv=v3&etag=5af64fdc5b824ac11a13edde54b40a9b&ts=64af931bc4c80&s=8eb90ed885e549594f03aae18fd5a4d212bda659941c83281d59ebe33b3cc9bc&pb=U2FsdGVkX19EqH_vOvBEM0Qg6pjoc8aUk8ncg4JJUXVFW7DFTUKMWqrjc7gXo0QHgdwkskGBhkwUd4imvyx84cVBgzEf97rEt_wJU5aVgow',         // 7 верт
+                    'https://s102klg.storage.yandex.net/rdisk/1c48a364640604f03bc53c9c3d33a6a318c89c940eb0f6da46ffda9307fd6bf0/6993a5c5/wJCtQqP5vMaL5bwgko7wu9YcuwBeT3juJqcGf5hYR2TtKRAmH0Rwsg3t9kRYYK7PMf7sgAfTX4pHwoM_35O3Kg==?uid=728616582&filename=13.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=189645&hid=c4b9b2868a36c07bee605c93399cf10f&media_type=image&tknv=v3&etag=fed38bc91bbcdfbd8f2526f1ab3aea80&ts=64af92c313b40&s=6eaa7492da7a13baca7d985b6391f91ca071db24c2c6ab88d1d8687c945b171e&pb=U2FsdGVkX183UqgkoY_WUR8tWjLyysnB_0BdLF9Dc1UgAID9h0grU3zZcgEpM4lRZZBIqgusAZU_KLbuFtjNV9ibG-aqwhkxP5Iyh70_wSI',         // 8 гориз
+                    'https://s659vla.storage.yandex.net/rdisk/17b501cb5bc6ad30dd56753071552d6789958b79e08acfdbdf04e0e987181b4b/6993a640/wJCtQqP5vMaL5bwgko7wu0g_99Le5tseYoY6DcUFl8uwvsC0V_N0LLAdDmxg_mrJxvejT4-SfyaAUXCGo3xryg==?uid=728616582&filename=7.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=133140&hid=99dfc9271b4c1d292d66d933ffac990f&media_type=image&tknv=v3&etag=fe3da56e46bc4e63d26dc078448fb3bf&ts=64af933861000&s=c0e5b9603c4a89c3ef662c14fe77aba0f95ce9afbcfccacd2cb12ad24eb30976&pb=U2FsdGVkX1_U2D_YwrY7cvw0RHBrRV-g6buJ1R_xXu3CiXWShTCoN0x61YIEi9PQwp8bUR2AbCjCybMfzfn1XEo_i2Ixg7OfwwSMHObAnPU',         // 9 верт
+                    'https://s364vla.storage.yandex.net/rdisk/7202b984212e4498e696a82fb446b7e21d88f441a0f727e5a4e4e7e5cabdaa62/6993a64c/wJCtQqP5vMaL5bwgko7wu5_u2czmh2efLm2MRoBA5KxOL_R_CuGOzw6gcbfVjUrq7DUtp3njYYjt7pjj2yxZrw==?uid=728616582&filename=8.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=176693&hid=21c2a81a51154b3b01f2975a0a3da2fd&media_type=image&tknv=v3&etag=12d6b29b258db1e52c064821fd821422&ts=64af9343d2b00&s=1e0380bd0558a66803f9f7f030b66d98e279f62962817214a7c3b6f2913787d3&pb=U2FsdGVkX19BYX2xe8D7zGVGbS_MXCT8Y-fSo09yWtXA7LC8abh43xsMF_CBYt5Ijn6zjXU34mAcDK8dpeNPZtD7YByIBgZmhajLAYdSB6I',         // 10 верт
+                    'https://s423klg.storage.yandex.net/rdisk/fd6aa222746e23e5f78652586826000898232603825c51b39c069a8e3f3d7b8e/6993a5da/wJCtQqP5vMaL5bwgko7wuxY0h705wOcOt24e3sA_eJgwwEqRv-tlbhEWIOQRzLIsKyaOftPu7-vb61pRJB7gTA==?uid=728616582&filename=14.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=82460&hid=359ea417ac4cb5c97146715625adfa60&media_type=image&tknv=v3&etag=12299cf988bb7ceb6e12dbacf24e8bf9&ts=64af92d71aa80&s=fb2378cd8fd3981c2bc47357acb2339522785f18adf9bbd4f5744c8715c1a62b&pb=U2FsdGVkX1-h9b2RT045Og_qSHbaCL0fc2uK-tZvux26Hfu3eJ4iY09mGTINbMjyMECdJuDXEecnzWYvjiwC0CKn7aABOYVpQiFHLQYPq4Y',         // 11 гориз
+                    'https://s256klg.storage.yandex.net/rdisk/c2b17eeb37ab1e1df6171036bad20033c9c464b0d16567a58b8a184d85d8d19b/6993a658/wJCtQqP5vMaL5bwgko7wu7W0l1iOem2fytxICgYrIW5sUpOUjA4Pu2i6ogOIWJzpOrnNlu8YhLZ4HuBSuy1wlg==?uid=728616582&filename=9.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=139580&hid=44d400c0bf881b1a0134b2292f1d699e&media_type=image&tknv=v3&etag=971eba17db21b5f1801dd3b59aec6fbd&ts=64af934f44600&s=d529ea64e775c1d0fc5226e2d7c5afdf1f79d92199c4b4f45a7b05e8ca1da5dd&pb=U2FsdGVkX1_-roTj0I0J7p0yxQfFSXQzDfRcBXEvhfEuZLXrSbg7MbOXWXqdTTLRmcTYPQiTWCVGJ2yX5C0JRHayVHlshriYdQ0EoLhEtok',         // 12 верт
+                    'https://s545klg.storage.yandex.net/rdisk/cdb886194cdc553d7a64c4a35d33390986d33ef02a00d4e290a976d1f6301fad/6993a599/wJCtQqP5vMaL5bwgko7wuz_4VBOloQFsJRtsbK_a15eF2gSAtiMBk2UhJCR_E_HIYRixy6B8ipFwooKoOhnZGg==?uid=728616582&filename=12.jpg&disposition=inline&hash=&limit=0&content_type=image%2Fjpeg&owner_uid=728616582&fsize=82914&hid=bc70d84104fa92a932a3c73c6bc68522&media_type=image&tknv=v3&etag=92b41dee31ee4462c5cd544aed4a9fd4&ts=64af92991d840&s=db4884692608a287c66328550317ef39ebe605d228641c215551ba56c2ccfc59&pb=U2FsdGVkX1_tYTRfAetsPTNHh63oRSvqko-U__LwJyQz81xQnEpD3hywJN9xaQzcpKerZ2ePHlUy5uVno-0vYTYXSpJ_OS9mtDQAmI5bEDY',         // 13 верт
+                ];
+
+                const dates = [
+                    '31.01.2026', '25.06.2025', '26.03.2025', '14.07.2025', '31.08.2025',
+                    '25.09.2024', '30.10.2025', '07.02.2026', '15.06.2024', '21.07.2025',
+                    '12.05.2025', '27.07.2025', '06.04.2025', '17.12.2023'
+                ];
+
+                const horizontalIndices = [0, 2, 5, 8, 11];
+
+                const emojiSet = ['💗','🥰','💖','♥️','❣️','💕','💘','💝','💋','🎀','🧸','🌹','💌'];
+
+                for (let i = 0; i < 14; i++) {
+                    const card = document.createElement('div');
+                    card.className = 'memory-card';
+
+                    if (horizontalIndices.includes(i)) {
+                        card.classList.add('horizontal');
+                    } else {
+                        card.classList.add('vertical');
+                    }
+
+                    const randomEmoji = emojiSet[Math.floor(Math.random() * emojiSet.length)];
+                    // небольшой поворот
+                    const rot = (i * 5) % 7 - 3; // от -3 до 3
+                    card.style.transform = `rotate(${rot}deg)`;
+
+                    card.innerHTML = `
+                        <img class="memory-img" src="${images[i]}" alt="memory" loading="lazy">
+                        <div class="memory-footer">
+                            <span class="memory-date">${dates[i]}</span>
+                            <span class="memory-emoji">${randomEmoji}</span>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
